@@ -1,0 +1,104 @@
+/* KOFFEY inner pages (Journey No. 01, Our Story, Contact): page hero, bag facts, origin, brew steps, chapters, contact form. */
+
+/* Page hero */
+.page-hero { padding-top: calc(var(--header-h) + var(--s-9)); padding-bottom: var(--s-9); overflow: hidden; }
+.page-hero .display { font-size: var(--t-61); margin-top: var(--s-3); max-width: 15ch; }
+.page-hero .lead { margin-top: var(--s-4); max-width: 46ch; }
+.page-hero--split .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--s-8); align-items: center; }
+.page-hero .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-5); }
+.page-hero .hero-frame { max-width: 480px; justify-self: end; width: 100%; box-shadow: 0 32px 64px rgba(0, 0, 0, 0.4); }
+.page-hero--short { padding-bottom: var(--s-8); }
+@media (max-width: 899px) {
+  .page-hero { padding-top: calc(var(--header-h) + var(--s-7)); padding-bottom: var(--s-7); }
+  .page-hero .display { font-size: var(--t-49); }
+  .page-hero--split .wrap { grid-template-columns: 1fr; gap: var(--s-6); }
+  .page-hero .hero-frame { justify-self: start; max-width: 420px; }
+}
+
+/* Three facts printed on the bag */
+.bag-facts { background: var(--cream); overflow: hidden; }
+.bag-facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+.bag-fact { padding-top: var(--s-4); border-top: 1px solid var(--line-light); }
+.bag-fact svg { width: 44px; height: 44px; color: var(--brown); }
+.bag-fact h2 { margin-top: var(--s-3); font: 700 var(--t-25) / 1.15 var(--font-display); }
+.bag-fact p { margin-top: var(--s-1); color: var(--gray); }
+@media (max-width: 899px) { .bag-facts-grid { grid-template-columns: 1fr; gap: var(--s-5); } }
+
+/* Tasting notes, large */
+.notes-big { background: var(--beige); overflow: hidden; }
+.notes-big .section-head { max-width: 640px; margin-bottom: var(--s-7); }
+.notes-big .display { margin-top: var(--s-2); }
+.notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-light); }
+.note { padding: var(--s-5) var(--s-4) var(--s-5) 0; border-left: 1px solid var(--line-light); padding-left: var(--s-4); }
+.note:first-child { border-left: 0; padding-left: 0; }
+.note .num { font: 500 var(--t-13) / 1 var(--font-body); letter-spacing: 0.22em; color: var(--brown); }
+.note h3 { margin-top: var(--s-2); font: 700 var(--t-39) / 1.05 var(--font-display); }
+.note p { margin-top: var(--s-2); color: var(--gray); max-width: 26ch; }
+@media (max-width: 899px) {
+  .notes-grid { grid-template-columns: 1fr; }
+  .note, .note:first-child { border-left: 0; padding: var(--s-4) 0; border-bottom: 1px solid var(--line-light); }
+  .note h3 { font-size: var(--t-39); }
+}
+
+/* Two-column text + photo block (origin, chapters) */
+.split { display: grid; grid-template-columns: 0.9fr 1fr; gap: var(--s-9); align-items: center; }
+.split--flip { grid-template-columns: 1fr 0.9fr; }
+.split--flip .split-photo { order: 2; }
+.split-photo { max-width: 500px; width: 100%; box-shadow: 0 2px 4px rgba(45, 35, 29, 0.12), 0 32px 64px rgba(45, 35, 29, 0.22); }
+.is-dark .split-photo { box-shadow: 0 32px 64px rgba(0, 0, 0, 0.4); }
+.split .display { margin-top: var(--s-2); }
+.split .lead { margin-top: var(--s-3); }
+.split .lead + .lead { margin-top: var(--s-3); }
+@media (max-width: 899px) {
+  .split, .split--flip { grid-template-columns: 1fr; gap: var(--s-6); }
+  .split--flip .split-photo { order: 0; }
+  .split-photo { margin-inline: auto; }
+}
+
+/* Brew guide */
+.brew { background: var(--cream); overflow: hidden; }
+.brew-head { max-width: 640px; margin-bottom: var(--s-7); }
+.brew-head .display { margin-top: var(--s-2); }
+.brew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }
+.steps { counter-reset: step; display: grid; gap: var(--s-5); }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; gap: var(--s-2); padding-top: var(--s-3); border-top: 1px solid var(--line-light); }
+.steps li::before { content: counter(step, decimal-leading-zero); font: 700 var(--t-31) / 1 var(--font-display); color: var(--brown); }
+.steps h3 { font: 700 var(--t-25) / 1.15 var(--font-display); }
+.steps p { margin-top: 4px; color: var(--gray); }
+.brew-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); align-items: start; }
+.brew-photos .frame:last-child { margin-top: var(--s-7); }
+.brew-photos .frame { box-shadow: 0 24px 48px rgba(45, 35, 29, 0.22); }
+@media (max-width: 899px) { .brew-grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+
+/* Pre-order band on inner pages */
+.preorder-band { text-align: center; }
+.preorder-band .wrap { max-width: 760px; }
+.preorder-band .display { margin-top: var(--s-2); }
+.preorder-band .lead { margin: var(--s-3) auto 0; }
+.preorder-band .btn { margin-top: var(--s-5); min-height: 56px; }
+
+/* Quote band */
+.quote-band { text-align: center; overflow: hidden; }
+.quote-band img { width: min(420px, 80%); margin-inline: auto; }
+.quote-band .lead { margin: var(--s-4) auto 0; max-width: 40ch; }
+
+/* Contact */
+.contact { background: var(--cream); overflow: hidden; }
+.contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s-9); align-items: start; }
+.form { display: grid; gap: var(--s-3); }
+.field { display: grid; gap: 6px; }
+.field label { font: 500 var(--t-13) / 1.2 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--brown); }
+.field input, .field textarea { width: 100%; min-height: 52px; padding: 12px var(--s-2); background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(45, 35, 29, 0.3); border-radius: 2px; font: 400 1.1875rem / 1.4 var(--font-body); color: var(--espresso); transition: border-color 0.3s var(--ease), background 0.3s var(--ease); }
+.field textarea { min-height: 160px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--brown); background: #fff; box-shadow: 0 0 0 3px rgba(111, 76, 55, 0.22); }
+.form .btn { justify-self: start; min-height: 56px; }
+.form-note { color: var(--gray); font-size: 1rem; }
+.form-status { min-height: 1.5em; color: var(--brown); font-weight: 500; }
+.contact-card { padding: var(--s-5); background: var(--beige); border-radius: 2px; }
+.contact-card h2 { font: 700 var(--t-25) / 1.15 var(--font-display); }
+.contact-card dl { margin-top: var(--s-3); display: grid; gap: var(--s-3); }
+.contact-card dt { font: 500 var(--t-13) / 1.2 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--brown); }
+.contact-card dd { margin-top: 4px; font: 600 var(--t-20) / 1.3 var(--font-display); }
+.contact-card dd a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border-bottom: 1px solid currentColor; }
+.contact-card .btn { margin-top: var(--s-4); }
+@media (max-width: 899px) { .contact-grid { grid-template-columns: 1fr; gap: var(--s-6); } .contact-card { padding: var(--s-4); } }
